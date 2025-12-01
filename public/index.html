@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛒 Sistema de Gestión de Ventas</h1>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="productos">Productos</button>
+            <button class="tab" data-tab="ventas">Ventas</button>
+        </div>
+
+        <!-- PRODUCTOS TAB -->
+        <div id="productos" class="tab-content active">
+            <h2>Gestión de Productos</h2>
+
+            <div class="message" id="productMessage"></div>
+
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre *</label>
+                        <input type="text" id="productNombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <input type="text" id="productCategoria">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="productDescripcion"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio *</label>
+                        <input type="number" step="0.01" id="productPrecio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cantidad *</label>
+                        <input type="number" id="productCantidad" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="productSubmitBtn">Crear Producto</button>
+                <button type="button" id="btnCancelProduct">Cancelar</button>
+            </form>
+
+            <h2>Estadísticas</h2>
+            <div id="statsContainer" class="stats-grid"></div>
+
+            <h2>Lista de Productos</h2>
+            <div id="productosTable"></div>
+        </div>
+
+        <!-- VENTAS TAB -->
+        <div id="ventas" class="tab-content">
+            <h2>Registrar Venta</h2>
+
+            <div class="message" id="saleMessage"></div>
+
+            <form id="saleForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Producto *</label>
+                        <select id="saleProducto" required>
+                            <option value="">Seleccione un producto</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cantidad *</label>
+                        <input type="number" id="saleCantidad" min="1" required>
+                    </div>
+                </div>
+
+                <button type="submit">Registrar Venta</button>
+            </form>
+
+            <h2>Historial de Ventas</h2>
+            <div id="ventasTable"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
